@@ -1,0 +1,216 @@
+Table Locations{
+  ID integer [pk]
+  name varchar(16)
+  description varchar
+  enemyBucket int [ref:> buckets.ID]
+}
+
+table Location_Paths{
+  Location_ID int [ref: > Locations.ID]
+  Destination_ID int [ref: > Locations.ID]
+  indexes {
+    (Location_ID, Destination_ID) [pk]
+    }
+}
+
+table Enemies{
+  ID int [pk]
+  name varchar(16)
+  description varchar(256)
+  Strength int [not null]
+  Cunning int [not null]
+  Insight int [not null]
+  hit_points int [not null]
+  
+  }
+
+
+
+table abilites {
+  ID int [pk]
+  name varchar
+  description varchar
+  cost int
+  damage int
+  
+}
+
+table abilityTargets {
+  abilityID int [ref:> abilites.ID]
+  targetID int [ref:> target_types.ID]
+  indexes {
+    (abilityID,targetID) [pk]
+  }
+
+}
+
+table target_types {
+  ID int [pk]
+  name varchar
+
+}
+  
+table enemy_abilities {
+  Enemy_ID int [ref:> Enemies.ID]
+  abilities_ID int [ref:> abilites.ID]
+    indexes {
+    (Enemy_ID,abilities_ID) [pk]
+  }
+}
+
+table effects {
+  ID int [pk]
+  effect varchar
+}
+
+
+table ability_effects{
+  Ability_ID int [ref:> abilites.ID]
+  Effects_ID int [ref:> effects.ID]
+  indexes {
+    (Ability_ID,Effects_ID) [pk]
+  }
+}
+
+table Items {
+  ID int [pk]
+  name varchar
+  description varchar
+  rarity_ID int [not null, ref:> rarity.ID]
+  item_type_ID int [not null, ref:> Item_Types.ID]
+  
+} 
+
+Table Weapons {
+  Weapon_ID int [pk, ref:- Items.ID]
+  Min_Damage int
+  Max_Damage int
+}
+
+table Armour{
+  Armour_ID int [pk,ref:- Items.ID]
+  Armour_Value int
+}
+
+table Attributes {
+  ID int [pk]
+  name varchar
+}
+
+table Item_Bonuses {
+  Item_ID int [ref:> Items.ID]
+  attribute_id int [ref:> Attributes.ID]
+  bonus int
+  indexes {
+    (attribute_id,Item_ID) [pk]
+  }
+}
+
+table rarity {
+  ID int [pk]
+  name varchar
+
+}
+
+table Character{
+  ID int [pk]
+  name varchar
+  strength int [not null]
+  Cunning int [not null]
+  Insight int [not null]
+  Hit_Points int [not null]
+}
+
+table Chracter_abilities {
+  Character_ID int [ref:> Character.ID]
+  Ability_ID int [ref:> abilites.ID]
+  indexes {
+    (Ability_ID,Character_ID) [pk]
+  }
+}
+
+table Character_Inventory{
+  Character_ID int [ref:> Character.ID]
+  Item_ID int [ref:> Items.ID]
+  quantity int
+  indexes {
+    (Character_ID,Item_ID) [pk]
+  }
+
+}
+
+table bucketEnemyContents {
+  bucketID int [ref:> buckets.ID]
+  enemyID int [ref:> Enemies.ID]
+  weight float
+  indexes {
+    (enemyID,bucketID) [pk]
+  }
+
+}
+
+table buckets {
+  ID int [PK]
+  name varchar
+  description varchar
+}
+table lootBuckets {
+  ID int [pk]
+  name varchar
+  description varchar
+
+}
+
+table lootBucketContents {
+  lootBucketID int [ref:> lootBuckets.ID]
+  itemID int [ref:> Items.ID]
+  weight int [not null]
+  indexes {
+    (itemID,lootBucketID) [pk]
+  }
+
+}
+table enemyLootBuckets {
+  enemyID int [ref:> Enemies.ID]
+  bucketID int [ref:> lootBuckets.ID]
+  indexes {
+    (enemyID,bucketID) [pk]
+  }
+
+}
+table characterEquipment {
+  Character_ID int [ref:> Character.ID]
+  Item_ID int [not null, ref:> Items.ID]
+  Equipment_Slot_ID int [ref:> Equipment_Slots.ID]
+
+  indexes {
+    (Character_ID, Equipment_Slot_ID) [pk]
+  }
+}
+table Equipment_Slots {
+  ID int [pk]
+  name varchar
+}
+
+table itemEffects {
+  itemID int [ref:> Items.ID]
+  effectsID int [ref:> effects.ID]
+  indexes {
+    (itemID,effectsID) [pk]
+  }
+}
+table itemTargets {
+  Item_ID int [ref:> Items.ID]
+  Target_ID int [ref:> target_types.ID]
+
+  indexes {
+    (Item_ID, Target_ID) [pk]
+  }
+}
+table Item_Types {
+  ID int [pk]
+  name varchar
+  usable boolean
+  equippable boolean
+  stackable boolean
+}
